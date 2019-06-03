@@ -3,64 +3,59 @@
 # References
 https://docs.oracle.com/javase/8/docs/
 
-# java
 
-## common
-* .class can run in macos/linux/windows, but .exe can not run in linux/macos
-    java is cross-platform because there are different jres for different platform.
-    on windows
+# Common
+* Why java is cross-platform
+ 
+Linux: ELF  
+```bash
+> file /usr/bin/kubectl        
+/usr/bin/kubectl: ELF 64-bit LSB executable
+```
+MacOS: Mach-O   
+```bash
+> file /usr/local/bin/kubectl
+/usr/local/bin/kubectl: Mach-O 64-bit executable x86_64
+```
 
-    Linux: ELF  
-    ```bash
-    > file /usr/bin/kubectl        
-    /usr/bin/kubectl: ELF 64-bit LSB executable
-    ```
-    MacOS: Mach-O   
-    ```bash
-    > file /usr/local/bin/kubectl
-    /usr/local/bin/kubectl: Mach-O 64-bit executable x86_64
-    ```
 
-## compile (source code --> bytecode)
+# Lifecycle
+    compile -> class loading -> runtime
 
-* how to compile .java files
+## Compile 
+
+* how to compile .java files    
     javac
 
 * how to co mpile .java files if there are 3rd depnendencies    
     javac -cp
 
-* how to view the bytecode
+* how to view the bytecode  
     javap
 
 
-## loader (.class --> runtime Class)
+## ClassLoader  
 * how to define class loader  
-    Class loadClass(String name)  
-    Class findClass(String name)    
-    Class defineClass(byte[] code, String name)       
+Class loadClass(String name)  
+Class findClass(String name)    
+Class defineClass(byte[] code, String name)       
 
 * loading linking initializating        
-[see J2SE doc](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-5.html#jvms-5.4.4)
+[J2SE doc](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-5.html#jvms-5.4.4)       
+[JVM architecture](https://www.javacodegeeks.com/2018/04/jvm-architecture-jvm-class-loader-and-runtime-data-areas.html) 
 
-1. loading  
-Loading is the process of finding the binary representation of a class or interface type with a particular name and creating a class or interface from that binary representation.
-2. linking  
-2.1 verification    
-2.2 preparation             
-    Preparation involves creating the static fields for a class or interface and initializing such fields to their default values (§2.3, §2.4). This does not require the execution of any Java Virtual Machine code; explicit initializers for static fields are executed as part of initialization (§5.5), not preparation.   
-2.3 Resolution  
-The Java Virtual Machine instructions anewarray, checkcast, getfield, getstatic, instanceof, invokedynamic, invokeinterface, invokespecial, invokestatic, invokevirtual, ldc, ldc_w, multianewarray, new, putfield, and putstatic make symbolic references to the run-time constant pool. Execution of any of these instructions requires resolution of its symbolic reference.
+![class loading ](https://www.javacodegeeks.com/wp-content/uploads/2018/04/jvm_archi_clrda_guide_3.jpg)
 
-Resolution is the process of dynamically determining concrete values from symbolic references in the run-time constant pool.
+
 * java class initialization sequenct    
     parent static field/code block (only once)  
     static field/code block (only once )    
     parent field/code block     
     parent constructor  
-    field/code block
+    field/code block    
     constructor
 
-## runtime
+## Runtime
 * jvm components
     heap    
     vm stack        
@@ -71,14 +66,12 @@ Resolution is the process of dynamically determining concrete values from symbol
         runtime constant pool   
     pc  
 
-    
+![jvm architecture](https://www.javacodegeeks.com/wp-content/uploads/2018/04/jvm_archi_clrda_guide_5.jpg)
 
 * how to monitor jvm        
     jstat visualvm ...
 
-* 
+# Test
+JUnit
 
-# maven
-
-# spring
 
